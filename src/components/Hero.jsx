@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
-import heroImage from "../assets/francis-portfolio.jpeg";
+
 
 const Hero = () => {
   const ref = useRef(null);
@@ -99,7 +99,9 @@ const Hero = () => {
 
             {/* Image */}
             <motion.img
-              src={heroImage}
+              src="/images/francis-profile.jpeg"
+              loading="eager"
+              fetchPriority="high"
               alt="Francis"
               whileHover={{
                 scale: 1.02,
