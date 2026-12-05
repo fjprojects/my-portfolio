@@ -1,82 +1,131 @@
 import React from "react";
 import { motion } from "framer-motion";
 
+const story = [
+  {
+    number: "01",
+    heading: "Building for the web",
+    text: (
+      <>
+        I'm a Computer Science student who enjoys building modern web
+        applications and learning through real projects. I enjoy turning
+        ideas into clean, responsive, and interactive websites using
+        React and modern frontend tools.
+      </>
+    ),
+  },
+  {
+    number: "02",
+    heading: "Exploring the full stack",
+    text: (
+      <>
+        Alongside frontend development, I've explored backend development
+        with Django and Python while building projects such as OcuSense
+        AI, an eye-health monitoring web application. Every project helps
+        me improve my problem-solving skills and understand how complete
+        web applications are built.
+      </>
+    ),
+  },
+  {
+    number: "03",
+    heading: "Growing through projects",
+    text: (
+      <>
+        I'm currently expanding my knowledge in full-stack development,
+        data structures, and software engineering while continuously
+        building projects, learning new technologies, and preparing for
+        internship opportunities.
+      </>
+    ),
+  },
+];
+
 const About = () => {
   return (
     <section
       id="about"
-      className="py-20 px-4 bg-[#1A1A1A] relative overflow-hidden"
+      className="relative isolate flex min-h-[calc(100vh-80px)] items-center overflow-hidden bg-[#1A1A1A] px-4 pb-20 pt-32 sm:px-6 lg:py-24"
     >
-      {/* Background Glow */}
-      <div className="absolute inset-0 opacity-5 pointer-events-none">
-        <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-[#D8C3A5] blur-3xl" />
-
-        <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-[#B08968] blur-3xl" />
+      {/* Soft ambient lighting, kept within the existing charcoal and beige palette. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-32 top-24 h-80 w-80 rounded-full bg-[#D8C3A5]/[0.06] blur-[120px]" />
+        <div className="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-[#B08968]/[0.07] blur-[140px]" />
       </div>
 
-      <div className="container mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto"
-        >
-          <motion.h2
-            className="text-4xl md:text-5xl font-bold mb-8 text-center text-transparent bg-clip-text bg-gradient-to-r from-[#D8C3A5] to-[#B08968]"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            About Me
-          </motion.h2>
-
+      <div className="container relative z-10 mx-auto max-w-6xl">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+          {/* Editorial introduction */}
           <motion.div
-            className="space-y-6 text-[#B7B7B7] text-lg leading-relaxed"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.6 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+            className="lg:sticky lg:top-36"
           >
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-            >
-              I'm a Computer Science student who enjoys building modern web
-              applications and learning through real projects. I enjoy turning
-              ideas into clean, responsive, and interactive websites using
-              React and modern frontend tools.
-            </motion.p>
+            <div className="mb-6 inline-flex items-center gap-3">
+              <span className="h-px w-8 bg-gradient-to-r from-[#D8C3A5] to-[#B08968]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D8C3A5]">
+                Get to know me
+              </span>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.7, duration: 0.6 }}
-            >
-              Alongside frontend development, I've explored backend development
-              with Django and Python while building projects such as OcuSense
-              AI, an eye-health monitoring web application. Every project helps
-              me improve my problem-solving skills and understand how complete
-              web applications are built.
-            </motion.p>
+            <h1 className="max-w-md text-5xl font-bold leading-[1.05] tracking-[-0.045em] text-[#F6F1EB] sm:text-6xl">
+              About
+              <span className="mt-2 block bg-gradient-to-r from-[#D8C3A5] to-[#B08968] bg-clip-text text-transparent">
+                Me.
+              </span>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.9, duration: 0.6 }}
-            >
-              I'm currently expanding my knowledge in full-stack development,
-              data structures, and software engineering while continuously
-              building projects, learning new technologies, and preparing for
-              internship opportunities.
-            </motion.p>
+            <p className="mt-8 max-w-sm text-base leading-8 text-[#B7B7B7] sm:text-lg">
+              A Computer Science student focused on creating thoughtful web
+              experiences and learning by building real projects.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-2">
+              {["Frontend", "Full-stack learning", "Project-led growth"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-[#D8C3A5]/20 bg-[#D8C3A5]/[0.06] px-3 py-1.5 text-xs font-medium tracking-wide text-[#D8C3A5]"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
+            </div>
+
+            <div className="mt-12 hidden h-px w-28 bg-gradient-to-r from-[#D8C3A5]/70 to-transparent lg:block" />
           </motion.div>
-        </motion.div>
+
+          {/* Three concise chapters of the existing About copy */}
+          <div className="space-y-0">
+            {story.map((item, index) => (
+              <motion.article
+                key={item.number}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ delay: index * 0.12, duration: 0.65 }}
+                className="group grid gap-4 border-t border-[#D8C3A5]/20 py-8 sm:grid-cols-[56px_1fr] sm:gap-6 sm:py-10"
+              >
+                <span className="pt-1 font-mono text-sm tracking-[0.18em] text-[#B08968]">
+                  {item.number}
+                </span>
+
+                <div>
+                  <h2 className="mb-4 text-xl font-semibold tracking-[-0.025em] text-[#F6F1EB] transition-colors duration-300 group-hover:text-[#D8C3A5] sm:text-2xl">
+                    {item.heading}
+                  </h2>
+                  <div className="max-w-2xl text-base leading-8 text-[#B7B7B7] sm:text-[1.05rem]">
+                    {item.text}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+            <div className="h-px w-full bg-gradient-to-r from-[#D8C3A5]/20 via-[#D8C3A5]/10 to-transparent" />
+          </div>
+        </div>
       </div>
     </section>
   );
