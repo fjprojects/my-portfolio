@@ -270,7 +270,7 @@ const Certificates = () => {
                       handleViewCertificate(certificate, event)
                     }
                     disabled={!canViewCertificate(certificate)}
-                    className="inline-flex items-center gap-2 mt-auto pt-5 text-[#D8C3A5] hover:text-[#F6F1EB] transition-all text-sm group-hover:gap-3 bg-transparent border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="site-link text-sm mt-auto pt-5 group-hover:gap-3 bg-transparent border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {canViewCertificate(certificate) ? (certificate.actionLabel || "View Credential") : "Preview pending"}
 
