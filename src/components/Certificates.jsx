@@ -110,9 +110,9 @@ const Certificates = () => {
       title: "Arthaton 2026 — Special Mention",
       issuer: "Team Arthaton · AI for Finance Online Hackathon",
       image: "/certificates/arthaton-2026-special-mention.webp",
-      link: "https://arthaton.com/verify",
+      link: "/certificates/arthaton-2026-special-mention.webp",
       isPdf: false,
-      actionLabel: "Verify Credential",
+      actionLabel: "View Credential",
       date: "Nov 2026",
       description:
         "Received a Special Mention for ArthaShield at Arthaton 2026, an online AI-for-finance hackathon for college students across India. Certificate ID: ARTH-BR7Z-ECJ3.",
