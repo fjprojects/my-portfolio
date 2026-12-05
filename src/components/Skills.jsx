@@ -5,7 +5,9 @@ import { SiTailwindcss } from "react-icons/si";
 
 const skillCategories = [
   {
+    number: "01",
     title: "Languages",
+    description: "The foundations I use to build and shape applications.",
     skills: [
       { name: "C", icon: "💻" },
       { name: "Python", icon: "🐍" },
@@ -14,7 +16,9 @@ const skillCategories = [
     ],
   },
   {
+    number: "02",
     title: "Frontend",
+    description: "Tools for creating responsive, interactive interfaces.",
     skills: [
       {
         name: "React",
@@ -37,7 +41,9 @@ const skillCategories = [
     ],
   },
   {
+    number: "03",
     title: "Backend & Tools",
+    description: "Technologies I use to build, manage, and support projects.",
     skills: [
       {
         name: "Django",
@@ -60,99 +66,135 @@ const skillCategories = [
   },
 ];
 
+const totalSkills = skillCategories.reduce(
+  (total, category) => total + category.skills.length,
+  0
+);
+
 const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-20 px-4 bg-[#111111] relative overflow-hidden"
+      className="relative isolate flex min-h-[calc(100vh-80px)] items-center overflow-hidden bg-[#111111] px-4 pb-20 pt-32 sm:px-6 lg:py-24"
     >
-      {/* Background glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-[#D8C3A5]/10 blur-[140px]" />
-
-        <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-[#B08968]/10 blur-[160px]" />
+      {/* Warm ambient lighting to match the About page */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#D8C3A5]/[0.06] blur-[130px]" />
+        <div className="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-[#B08968]/[0.07] blur-[150px]" />
       </div>
 
-      <div className="container mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.8 }}
-        >
-          <motion.h2
-            className="text-4xl md:text-5xl font-bold mb-4 text-center text-transparent bg-clip-text bg-gradient-to-r from-[#D8C3A5] to-[#B08968]"
-            initial={{ opacity: 0, y: 20 }}
+      <div className="container relative z-10 mx-auto max-w-6xl">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
+          {/* Editorial introduction */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+            className="lg:sticky lg:top-36"
           >
-            Skills & Technologies
-          </motion.h2>
+            <div className="mb-6 inline-flex items-center gap-3">
+              <span className="h-px w-8 bg-gradient-to-r from-[#D8C3A5] to-[#B08968]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D8C3A5]">
+                My toolkit
+              </span>
+            </div>
 
-          <motion.p
-            className="text-[#B7B7B7] text-center max-w-2xl mx-auto mb-12 leading-relaxed"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-          >
-            Technologies I use to build responsive, interactive, and practical
-            web applications.
-          </motion.p>
+            <h1 className="max-w-md text-5xl font-bold leading-[1.05] tracking-[-0.045em] text-[#F6F1EB] sm:text-6xl">
+              Skills &
+              <span className="mt-2 block bg-gradient-to-r from-[#D8C3A5] to-[#B08968] bg-clip-text text-transparent">
+                Technologies.
+              </span>
+            </h1>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <p className="mt-8 max-w-sm text-base leading-8 text-[#B7B7B7] sm:text-lg">
+              The technologies I use to build responsive, interactive, and
+              practical web applications — and continue growing as a developer.
+            </p>
+
+            <div className="mt-10 flex items-center gap-5">
+              <div>
+                <p className="text-3xl font-bold tracking-tight text-[#D8C3A5]">
+                  {String(totalSkills).padStart(2, "0")}
+                </p>
+                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-[#8F8A83]">
+                  Technologies
+                </p>
+              </div>
+              <span className="h-10 w-px bg-[#D8C3A5]/20" />
+              <div>
+                <p className="text-3xl font-bold tracking-tight text-[#D8C3A5]">
+                  {String(skillCategories.length).padStart(2, "0")}
+                </p>
+                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-[#8F8A83]">
+                  Skill areas
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-12 hidden h-px w-28 bg-gradient-to-r from-[#D8C3A5]/70 to-transparent lg:block" />
+          </motion.div>
+
+          {/* Skill groups */}
+          <div className="space-y-5">
             {skillCategories.map((category, index) => (
-              <motion.div
+              <motion.article
                 key={category.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  delay: index * 0.2,
-                  duration: 0.6,
-                }}
-                whileHover={{
-                  y: -8,
-                  transition: {
-                    type: "spring",
-                    stiffness: 300,
-                  },
-                }}
-                className="bg-[#262626] p-6 rounded-xl border border-[#3A3A3A] hover:border-[#D8C3A5]/40 transition-all duration-300"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: index * 0.12, duration: 0.65 }}
+                className="group rounded-2xl border border-[#3A3A3A] bg-gradient-to-br from-[#262626] to-[#202020] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D8C3A5]/40 hover:shadow-[0_18px_45px_rgba(0,0,0,0.22)] sm:p-7"
               >
-                <h3 className="text-xl font-semibold mb-5 text-[#D8C3A5]">
-                  {category.title}
-                </h3>
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <div>
+                    <div className="mb-2 flex items-center gap-3">
+                      <span className="font-mono text-xs tracking-[0.18em] text-[#B08968]">
+                        {category.number}
+                      </span>
+                      <span className="h-px w-7 bg-[#D8C3A5]/30" />
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F8A83]">
+                        Skill group
+                      </span>
+                    </div>
+                    <h2 className="text-xl font-semibold tracking-[-0.025em] text-[#F6F1EB] transition-colors duration-300 group-hover:text-[#D8C3A5] sm:text-2xl">
+                      {category.title}
+                    </h2>
+                    <p className="mt-2 text-sm leading-6 text-[#9F9A93]">
+                      {category.description}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-[#D8C3A5]/20 px-3 py-1 text-xs font-medium text-[#D8C3A5]">
+                    {String(category.skills.length).padStart(2, "0")}
+                  </span>
+                </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                  {category.skills.map((skill) => (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {category.skills.map((skill, skillIndex) => (
                     <motion.div
                       key={skill.name}
-                      className="flex items-center gap-3 p-3 rounded-lg hover:bg-[#3A3A3A]/50 transition-colors"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 400,
-                      }}
+                      whileHover={{ y: -3 }}
+                      transition={{ type: "spring", stiffness: 350, damping: 22 }}
+                      className="flex min-h-[66px] items-center gap-3 rounded-xl border border-[#3A3A3A]/80 bg-[#171717]/65 px-3 py-3 transition-colors duration-300 hover:border-[#D8C3A5]/30 hover:bg-[#D8C3A5]/[0.06] sm:px-4"
                     >
                       <span
-                        className="text-2xl flex items-center justify-center"
+                        className="flex shrink-0 items-center justify-center text-xl"
                         style={{ color: skill.color }}
+                        aria-hidden="true"
                       >
                         {skill.icon}
                       </span>
-
-                      <span className="text-sm font-medium text-[#F6F1EB]">
+                      <span className="text-sm font-medium text-[#EAE4DC]">
                         {skill.name}
                       </span>
                     </motion.div>
                   ))}
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
+            <div className="h-px w-full bg-gradient-to-r from-[#D8C3A5]/20 via-[#D8C3A5]/10 to-transparent" />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
