@@ -215,7 +215,7 @@ const ProjectLink = ({ href, icon, children }) => {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-2 text-sm text-[#B7B7B7] hover:text-[#D8C3A5] transition-colors"
+      className="site-link text-sm"
       whileHover={{ x: 3 }}
     >
       {icon}
