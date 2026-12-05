@@ -77,24 +77,10 @@ const Header = () => {
               <NavLink
                 to={item.path}
                 className={({ isActive }) =>
-                  `group relative whitespace-nowrap font-medium transition-colors duration-300 ${
-                    isActive
-                      ? "text-[#D8C3A5]"
-                      : "text-[#F6F1EB] hover:text-[#D8C3A5]"
-                  }`
+                  `site-nav-link whitespace-nowrap ${isActive ? "is-active" : ""}`
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    {item.name}
-
-                    <span
-                      className={`absolute -bottom-1 left-0 h-[2px] bg-[#D8C3A5] transition-all duration-300 ${
-                        isActive ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
-                    />
-                  </>
-                )}
+                {item.name}
               </NavLink>
             </motion.div>
           ))}
@@ -111,7 +97,7 @@ const Header = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="text-[#B7B7B7] transition-colors hover:text-[#D8C3A5]"
+            className="site-icon-link"
           >
             <FaGithub size={20} />
           </a>
@@ -121,7 +107,7 @@ const Header = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="text-[#B7B7B7] transition-colors hover:text-[#D8C3A5]"
+            className="site-icon-link"
           >
             <FaLinkedin size={20} />
           </a>
@@ -131,7 +117,7 @@ const Header = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Twitter"
-            className="text-[#B7B7B7] transition-colors hover:text-[#D8C3A5]"
+            className="site-icon-link"
           >
             <FaTwitter size={20} />
           </a>
@@ -163,9 +149,7 @@ const Header = () => {
                 to={item.path}
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
-                  isActive
-                    ? "text-[#D8C3A5]"
-                    : "text-[#F6F1EB] hover:text-[#D8C3A5]"
+                  `site-mobile-link ${isActive ? "is-active" : ""}`
                 }
               >
                 {item.name}
@@ -179,6 +163,7 @@ const Header = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
+                  className="site-icon-link"
                 >
                   <FaGithub size={20} />
                 </a>
@@ -188,6 +173,7 @@ const Header = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
+                  className="site-icon-link"
                 >
                   <FaLinkedin size={20} />
                 </a>
@@ -197,6 +183,7 @@ const Header = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Twitter"
+                  className="site-icon-link"
                 >
                   <FaTwitter size={20} />
                 </a>
