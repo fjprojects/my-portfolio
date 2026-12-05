@@ -235,14 +235,15 @@ const Projects = () => {
           transition={{ duration: 0.8 }}
         >
           <motion.h2
-            className="text-4xl font-bold mb-4 text-center text-[#F6F1EB]"
+            className="text-4xl font-bold mb-4 text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            Featured{" "}
-            <span className="text-[#D8C3A5]">Projects</span>
+            <span className="inline-block bg-gradient-to-r from-[#D8C3A5] via-[#D8C3A5] to-[#B08968] bg-clip-text text-transparent">
+              Featured Projects
+            </span>
           </motion.h2>
 
           <motion.p
