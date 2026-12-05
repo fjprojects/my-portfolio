@@ -105,6 +105,19 @@ const Certificates = () => {
       description:
         "Earned an Elite certificate with a consolidated score of 66% in NPTEL's 12-week course conducted from July to October 2026.",
     },
+    {
+      id: "arthaton-2026-special-mention",
+      title: "Arthaton 2026 — Special Mention",
+      issuer: "Team Arthaton · AI for Finance Online Hackathon",
+      image: "",
+      link: "https://arthaton.com/verify",
+      isAwardPreview: true,
+      isPdf: false,
+      actionLabel: "Verify Credential",
+      date: "Nov 2026",
+      description:
+        "Received a Special Mention for ArthaShield at Arthaton 2026, an online AI-for-finance hackathon for college students across India. Certificate ID: ARTH-BR7Z-ECJ3.",
+    },
   ];
 
   const handleImageError = (certificateId) => {
@@ -196,6 +209,17 @@ const Certificates = () => {
                       <span className="text-xs text-[#B7B7B7]">{certificate.issuer}</span>
                       <span className="text-xs text-[#999999]">Original image pending upload</span>
                     </div>
+                  ) : certificate.isAwardPreview ? (
+                    <div className="h-full w-full flex flex-col items-center justify-center text-center px-5 py-4 bg-gradient-to-br from-[#33281E] via-[#29231D] to-[#171717]">
+                      <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8C3A5]">Arthaton 2026 · AI for Finance</span>
+                      <div className="w-full my-4 py-4 border-y border-[#D8C3A5]/40">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#B7B7B7] mb-2">Certificate of Recognition</p>
+                        <p className="text-2xl md:text-3xl font-bold tracking-wide text-[#F6F1EB]">SPECIAL MENTION</p>
+                      </div>
+                      <p className="text-sm text-[#D8C3A5]">Recognised for</p>
+                      <p className="text-lg font-semibold text-[#F6F1EB] mt-1">ArthaShield</p>
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#B7B7B7] mt-4">Portfolio preview · Nov 2026</p>
+                    </div>
                   ) : certificate.isPdfPreview ? (
                     <iframe
                       src={`${certificate.image}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
@@ -223,7 +247,7 @@ const Certificates = () => {
 
                   <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                     <span className="text-white text-sm font-medium bg-[#D8C3A5]/20 px-4 py-2 rounded-full border border-[#D8C3A5]/30 backdrop-blur-sm">
-                      View Credential
+                      {certificate.actionLabel || "View Credential"}
                     </span>
                   </div>
                 </div>
@@ -249,7 +273,7 @@ const Certificates = () => {
                     disabled={!canViewCertificate(certificate)}
                     className="inline-flex items-center gap-2 mt-auto pt-5 text-[#D8C3A5] hover:text-[#F6F1EB] transition-all text-sm group-hover:gap-3 bg-transparent border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {canViewCertificate(certificate) ? "View Credential" : "Preview pending"}
+                    {canViewCertificate(certificate) ? (certificate.actionLabel || "View Credential") : "Preview pending"}
 
                     <FaExternalLinkAlt
                       size={12}
