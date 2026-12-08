@@ -119,6 +119,9 @@ const Certificates = () => {
     },
   ];
 
+  // TEMPORARY: hide the last three certificate cards without deleting their data.
+  const visibleCertificates = certificates.slice(0, -3);
+
   const handleImageError = (certificateId) => {
     setImageErrors((previous) => ({
       ...previous,
@@ -177,7 +180,7 @@ const Certificates = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto">
-            {certificates.map((certificate, index) => (
+            {visibleCertificates.map((certificate, index) => (
               <motion.article
                 key={certificate.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -293,7 +296,7 @@ const Certificates = () => {
           >
             <div className="bg-[#262626] p-6 rounded-xl text-center border border-[#3A3A3A]">
               <div className="text-3xl font-bold text-[#D8C3A5]">
-                {certificates.length}
+                {visibleCertificates.length}
               </div>
 
               <div className="text-sm text-[#B7B7B7] mt-1">
