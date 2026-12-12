@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://francis-job.netlify.app/sitemap.xml
