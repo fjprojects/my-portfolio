@@ -82,6 +82,18 @@ const Certificates = () => {
         "Participated in the hackathon held on September 16, 2026, as part of AI Conclave 2026 organized by Amal Jyothi College of Engineering.",
     },
     {
+      id: "edvinci-ai-hackathon-2026",
+      title: "Edvinci AI Hackathon 2026",
+      issuer: "Edvinci",
+      image: "/certificates/edvinci-ai-hackathon-2026.webp",
+      link: "https://www.edvinci.com/certificates/EDV-2WABQ-QKSJG",
+      isPdf: false,
+      actionLabel: "Verify Credential",
+      date: "Dec 2026",
+      description:
+        "Participated in the 49-hour online Edvinci AI Hackathon held on December 11–13, 2026, with the project FixFlow Agent. Issued December 20, 2026. Certificate ID: EDV-2WABQ-QKSJG.",
+    },
+    {
       id: "multimodal-ai-hackathon-2026",
       title: "Multimodal AI Hackathon 2026",
       issuer: "KamandPrompt, IIT Mandi",
