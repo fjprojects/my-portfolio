@@ -131,8 +131,10 @@ const Certificates = () => {
     },
   ];
 
-  // TEMPORARY: hide the last three certificate cards without deleting their data.
-  const visibleCertificates = certificates.slice(0, -3);
+  // Keep the last three certificates hidden and show only cards with uploaded assets.
+  const visibleCertificates = certificates
+    .slice(0, -3)
+    .filter((certificate) => !certificate.pendingAsset);
 
   const handleImageError = (certificateId) => {
     setImageErrors((previous) => ({
