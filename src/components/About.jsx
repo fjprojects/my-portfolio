@@ -60,7 +60,7 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
-            className="lg:sticky lg:top-36"
+            className="lg:self-start"
           >
             <div className="mb-6 inline-flex items-center gap-3">
               <span className="h-px w-8 bg-gradient-to-r from-[#D8C3A5] to-[#B08968]" />
@@ -77,8 +77,8 @@ const About = () => {
             </h1>
 
             <p className="mt-8 max-w-sm text-base leading-8 text-[#B7B7B7] sm:text-lg">
-              A Computer Science student focused on creating thoughtful web
-              experiences and learning by building real projects.
+              I build practical web applications, explore backend systems,
+              and turn ideas into useful products through hands-on projects.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-2">
