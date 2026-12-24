@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import {
   FaGithub,
   FaLinkedin,
-  FaTwitter,
   FaBars,
   FaTimes,
 } from "react-icons/fa";
@@ -112,15 +111,6 @@ const Header = () => {
             <FaLinkedin size={20} />
           </a>
 
-          <a
-            href="https://twitter.com/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Twitter"
-            className="site-icon-link"
-          >
-            <FaTwitter size={20} />
-          </a>
         </div>
 
         {/* Mobile menu button */}
@@ -178,15 +168,6 @@ const Header = () => {
                   <FaLinkedin size={20} />
                 </a>
 
-                <a
-                  href="https://twitter.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Twitter"
-                  className="site-icon-link"
-                >
-                  <FaTwitter size={20} />
-                </a>
               </div>
             )}
           </div>
