@@ -7,10 +7,10 @@ const story = [
     heading: "Building for the web",
     text: (
       <>
-        I'm a Computer Science student who enjoys building modern web
-        applications and learning through real projects. I enjoy turning
-        ideas into clean, responsive, and interactive websites using
-        React and modern frontend tools.
+        I'm a B.Tech Computer Science student who enjoys building useful
+        software through hands-on projects. I work across the stack, from
+        React interfaces to Python and Django backends, and I care about
+        making applications reliable, clear, and practical.
       </>
     ),
   },
@@ -19,11 +19,10 @@ const story = [
     heading: "Exploring the full stack",
     text: (
       <>
-        Alongside frontend development, I've explored backend development
-        with Django and Python while building projects such as OcuSense
-        AI, an eye-health monitoring web application. Every project helps
-        me improve my problem-solving skills and understand how complete
-        web applications are built.
+        My recent work includes Django REST APIs, JWT authentication,
+        PostgreSQL-backed applications, and AI-powered workflows. Projects
+        such as FixFlow Agent, DailyJournal, and ArthaShield help me practise
+        backend design, data handling, and full-stack integration.
       </>
     ),
   },
@@ -32,10 +31,10 @@ const story = [
     heading: "Growing through projects",
     text: (
       <>
-        I'm currently expanding my knowledge in full-stack development,
-        data structures, and software engineering while continuously
-        building projects, learning new technologies, and preparing for
-        internship opportunities.
+        I'm strengthening my Python, Django, database, and problem-solving
+        skills while continuing to explore applied AI. I'm looking for remote
+        backend or full-stack internship opportunities where I can contribute,
+        learn from a team, and grow through real engineering work.
       </>
     ),
   },
@@ -83,7 +82,7 @@ const About = () => {
             </p>
 
             <div className="mt-10 flex flex-wrap gap-2">
-              {["Frontend", "Full-stack learning", "Project-led growth"].map(
+              {["Django & Python", "Full-stack projects", "Applied AI"].map(
                 (item) => (
                   <span
                     key={item}
