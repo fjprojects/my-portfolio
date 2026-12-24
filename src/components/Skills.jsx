@@ -7,61 +7,58 @@ const skillCategories = [
   {
     number: "01",
     title: "Languages",
-    description: "The foundations I use to build and shape applications.",
+    description: "Programming foundations used across coursework and projects.",
     skills: [
-      { name: "C", icon: "💻" },
       { name: "Python", icon: "🐍" },
       { name: "JavaScript", icon: "🟨" },
-      { name: "HTML5", icon: "🌐" },
+      { name: "Java", icon: "☕" },
+      { name: "C", icon: "💻" },
     ],
   },
   {
     number: "02",
     title: "Frontend",
-    description: "Tools for creating responsive, interactive interfaces.",
+    description: "Building responsive interfaces and interactive web experiences.",
     skills: [
-      {
-        name: "React",
-        icon: <FaReact />,
-        color: "#61DAFB",
-      },
-      {
-        name: "CSS3",
-        icon: "🎨",
-      },
-      {
-        name: "Tailwind CSS",
-        icon: <SiTailwindcss />,
-        color: "#06B6D4",
-      },
-      {
-        name: "Vite",
-        icon: "⚡",
-      },
+      { name: "React", icon: <FaReact />, color: "#61DAFB" },
+      { name: "HTML5", icon: "🌐" },
+      { name: "CSS3", icon: "🎨" },
+      { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#06B6D4" },
+      { name: "Vite", icon: "⚡" },
     ],
   },
   {
     number: "03",
-    title: "Backend & Tools",
-    description: "Technologies I use to build, manage, and support projects.",
+    title: "Backend & APIs",
+    description: "Developing server-side applications, authentication, and APIs.",
     skills: [
-      {
-        name: "Django",
-        icon: "🎯",
-      },
-      {
-        name: "Git",
-        icon: <FaGitAlt />,
-        color: "#F05032",
-      },
-      {
-        name: "GitHub",
-        icon: "🐙",
-      },
-      {
-        name: "SQLite",
-        icon: "🗄️",
-      },
+      { name: "Django", icon: "🎯" },
+      { name: "Django REST Framework", icon: "🔌" },
+      { name: "FastAPI", icon: "🚀" },
+      { name: "REST APIs", icon: "🔗" },
+      { name: "JWT Authentication", icon: "🔐" },
+    ],
+  },
+  {
+    number: "04",
+    title: "Databases",
+    description: "Working with relational data and managed backend services.",
+    skills: [
+      { name: "PostgreSQL", icon: "🐘" },
+      { name: "SQLite", icon: "🗄️" },
+      { name: "Supabase", icon: "⚡" },
+    ],
+  },
+  {
+    number: "05",
+    title: "Tools & AI",
+    description: "Version control and AI techniques used in practical projects.",
+    skills: [
+      { name: "Git", icon: <FaGitAlt />, color: "#F05032" },
+      { name: "GitHub", icon: "🐙" },
+      { name: "Gemini API", icon: "✨" },
+      { name: "RAG", icon: "📚" },
+      { name: "AI Agent Workflows", icon: "🤖" },
     ],
   },
 ];
